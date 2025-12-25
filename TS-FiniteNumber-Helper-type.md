@@ -1,12 +1,12 @@
 # Introduction
-This page explains how to implement a FiniteNumber type helper in TypeScript, all the code and examples in this page can be also found in the [ts-finite.ts](https://github.com/amine-err/typescript-helpers/blob/3a3cb1eed1672276d45a711e669d50ae4c27b145/helpers/ts-finite.ts) file.
+This page explains how to implement a `FiniteNumber` type helper in TypeScript, all the code and examples in this page can be also found in the [ts-finite.ts](https://github.com/amine-err/typescript-helpers/blob/main/helpers/ts-finite.ts) file.
 
 > [!IMPORTANT]
 > I'm still relatively new to TypeScript, so please don't take the information I provide at face value, and always question stuff, maybe I made a mistake somewhere, or I was wrong about something, I'll happily accept any criticizm or corrections, so feel free to open a PR for that.
 
 # Context
 
-From the discussion in this GitHub typescript [issue](https://github.com/microsoft/TypeScript/issues/4196#issuecomment-3690027083), I [commented](https://github.com/microsoft/TypeScript/issues/4196#issuecomment-3678336283) an implementation of the `Not` helper type with some usage examples (you can find more about it [here](https://github.com/amine-err/typescript-helpers/blob/3a3cb1eed1672276d45a711e669d50ae4c27b145/helpers/ts-not.ts)), and this [comment](https://github.com/microsoft/TypeScript/issues/4196#issuecomment-3690027083) asked if there is a way to use that `Not` type I showed to create a `FiniteNumber` type that will be typed as\
+From the discussion in this GitHub typescript [issue](https://github.com/microsoft/TypeScript/issues/4196#issuecomment-3690027083), I [commented](https://github.com/microsoft/TypeScript/issues/4196#issuecomment-3678336283) an implementation of the `Not` helper type with some usage examples (you can find more about it [here](https://github.com/amine-err/typescript-helpers/blob/main/helpers/ts-not.ts)), and this [comment](https://github.com/microsoft/TypeScript/issues/4196#issuecomment-3690027083) asked if there is a way to use that `Not` type I showed to create a `FiniteNumber` type that will be typed as\
 `number not (Infinity | -Infinity | NaN)`
 
 This page is an answer to that comment, as the implementation of `FiniteNumber` type is not directly possible using just the `Not` helper type.
@@ -32,13 +32,13 @@ This type alone should be sufficient to represent a `FiniteNumber` type, the obv
 There is also a weird behaviour in typescript that we need to take into account.\
 Any literal number n, as `n ≥ 1e309` and `n ≤ (-1e309)`, is inferred as `Infinity` and `-Infinity` respectively by typescript (yeah, even tho `Infinity` is not a type) and are also number literals, which is a case that our `LiteralNumber` doesn't include.
 
-Tho fortunately this is very easy to include by creating an `Infinity` type from those literal values: (inspired by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issue-451814728))
+Tho, fortunately, this is very easy to include by creating an `Infinity` type from those literal values: (inspired by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issue-451814728))
 
 ```typescript
 type Infinity = 1e309 | -1e309;
 ```
 
-Now, using the `Not` type helper from [here](https://github.com/amine-err/typescript-helpers/blob/3a3cb1eed1672276d45a711e669d50ae4c27b145/helpers/ts-not.ts), we can create a `FiniteNumber` type:
+Now, using the `Not` type helper from [here](https://github.com/amine-err/typescript-helpers/blob/main/helpers/ts-not.ts), we can create a `FiniteNumber` type:
 
 ```typescript
 // T extends LiteralNumber AND T does not extend Infinity
