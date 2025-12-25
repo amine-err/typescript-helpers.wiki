@@ -32,7 +32,7 @@ This type alone should be sufficient to represent a `FiniteNumber` type, the obv
 There is also a weird behaviour in typescript that we need to take into account.\
 Any literal number n, as `n ≥ 1e309` and `n ≤ (-1e309)`, is inferred as `Infinity` and `-Infinity` respectively by typescript (yeah, even tho `Infinity` is not a type) and are also number literals, which is a case that our `LiteralNumber` doesn't include.
 
-Tho fortunately this is very easy to include by creating an `Infinity` type from those literal values:
+Tho fortunately this is very easy to include by creating an `Infinity` type from those literal values: (inspired by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issue-451814728))
 
 ```typescript
 type Infinity = 1e309 | -1e309;
