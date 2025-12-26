@@ -75,7 +75,7 @@ takesFiniteNumber(NaN); // gives type error as it is inferred as `number`
 
 All above examples give type errors correctly for non-finite number values.
 
-<img width="949" height="269" alt="image" src="https://github.com/user-attachments/assets/0d606e2a-e8a9-4fcb-917b-748614b54de8" />
+<img width="791" height="230" alt="image" src="https://github.com/user-attachments/assets/38eb2086-9022-4d4a-915c-2b234f87edb1" />
 
 # Limitations
 
@@ -84,7 +84,7 @@ As stated before, this solution relies on the fact that `infinity` and `NaN` are
 ```typescript
 // This won't work as expected
 let value1 = 20; // value1 is inferred as just `number`.
-let num1: FiniteNumber<typeof value1> = value1; // won't work as `typeof value1` is `number` and not  the literal `20`.
+let num1: FiniteNumber<typeof value1> = value1; // won't work as `typeof value1` is `number` and not the literal `20`.
 
 // This will work
 const value2 = 20; // value2 is inferred as the literal `20`.
@@ -98,7 +98,7 @@ let num2: FiniteNumber<typeof value2> = value2; // works because `typeof value2`
 Prompted by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issuecomment-3692612597), that shared that a solution for Finite number type [already exists](https://github.com/sindresorhus/type-fest/blob/fe88ad8e4cee79dcb64f1c26f648319bfbcc4308/source/numeric.d.ts#L34-L51) in the library [type-fest](https://github.com/sindresorhus/type-fest), that I didn't know about, I started looking into it, to see if it is the same, and if I just wasted my time reinventing the wheel.
 
 But after comparing both solutions, it seems that my implementation is closer to a true Finite number type and has fewer limitations.\
-The solution provided by `type-fest` uses the same trick shared by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issue-451814728), that I also used to create the `Infinity` type to address the weird behaviour by typescript, that solution tho create a `Finite` using only this `Infinity` type, which means that it will only not accept a finite number value that is above the max limit to be considered Infinity, and it will not give a type error if you pass to it the values `Infinity`, `-Infinity` or `NaN`. See below code:
+The solution provided by `type-fest` uses the same trick shared by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issue-451814728), that I also used to create the `Infinity` type to address the weird behaviour by typescript, that solution tho creates `Finite` type using only this `Infinity` type, which means that it will only not accept a finite number value that is above the max limit to be considered Infinity, and it will not give a type error if you pass to it the values `Infinity`, `-Infinity` or `NaN`. See below code:
 
 <img width="835" height="195" alt="image" src="https://github.com/user-attachments/assets/3268c093-a02a-418d-a73f-17a77affae6f" />
 
