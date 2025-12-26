@@ -100,11 +100,11 @@ Prompted by this [comment](https://github.com/microsoft/TypeScript/issues/31752#
 But after comparing both solutions, it seems that my implementation is closer to a true Finite number type and has fewer limitations.\
 The solution provided by `type-fest` uses the same trick shared by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issue-451814728), that I also used to create the `Infinity` type to address the weird behaviour by typescript, that solution tho create a `Finite` using only this `Infinity` type, which means that it will only not accept a finite number value that is above the max limit to be considered Infinity, and it will not give a type error if you pass to it the values `Infinity`, `-Infinity` or `NaN`. See below code:
 
-<img width="859" height="198" alt="image" src="https://github.com/user-attachments/assets/f04fdd85-bfec-4f45-9e7a-9d5dd7457b98" />
+<img width="835" height="195" alt="image" src="https://github.com/user-attachments/assets/3268c093-a02a-418d-a73f-17a77affae6f" />
 
 While my implementation works for all those cases (taken into account the one limitation stated before).
 
-<img width="877" height="198" alt="image" src="https://github.com/user-attachments/assets/e82faa47-250b-40d2-83c9-3040d794beb2" />
+<img width="835" height="195" alt="image" src="https://github.com/user-attachments/assets/abb7b24b-a24e-4672-ace2-b368842fed35" />
 
 ## Should I then use this implementation over type-fest's one ?
 
