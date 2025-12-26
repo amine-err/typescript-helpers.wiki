@@ -74,6 +74,7 @@ takesFiniteNumber(NaN); // gives type error as it is inferred as `number`
 ```
 
 All above examples give type errors correctly for non-finite number values.
+
 <img width="949" height="269" alt="image" src="https://github.com/user-attachments/assets/0d606e2a-e8a9-4fcb-917b-748614b54de8" />
 
 # Limitations
@@ -89,3 +90,24 @@ let num1: FiniteNumber<typeof value1> = value1; // won't work as `typeof value1`
 const value2 = 20; // value2 is inferred as the literal `20`.
 let num2: FiniteNumber<typeof value2> = value2; // works because `typeof value2` is the literal `20`.
 ```
+
+# Miscellaneous
+
+## How is this different from type-fest's `Finite` type ?
+
+Prompted by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issuecomment-3692612597), that shared that a solution for Finite number type [already exists](https://github.com/sindresorhus/type-fest/blob/fe88ad8e4cee79dcb64f1c26f648319bfbcc4308/source/numeric.d.ts#L34-L51) in the library [type-fest](https://github.com/sindresorhus/type-fest), that I didn't know about, I started looking into it, to see if it is the same, and if I just wasted my time reinventing the wheel.
+
+But after comparing both solutions, it seems that my implementation is closer to a true Finite number type and has fewer limitations.\
+The solution provided by `type-fest` uses the same trick shared by this [comment](https://github.com/microsoft/TypeScript/issues/31752#issue-451814728), that I also used to create the `Infinity` type to address the weird behaviour by typescript, that solution tho create a `Finite` using only this `Infinity` type, which means that it will only not accept a finite number value that is above the max limit to be considered Infinity, and it will not give a type error if you pass to it the values `Infinity`, `-Infinity` or `NaN`. See below code:
+
+<img width="859" height="198" alt="image" src="https://github.com/user-attachments/assets/f04fdd85-bfec-4f45-9e7a-9d5dd7457b98" />
+
+While my implementation works for all those cases (taken into account the one limitation stated before).
+
+<img width="877" height="198" alt="image" src="https://github.com/user-attachments/assets/e82faa47-250b-40d2-83c9-3040d794beb2" />
+
+## Should I then use this implementation over type-fest's one ?
+
+It depends on your needs and the limitations that you are comfortable accepting, in the case of this solution you need to accept the fact that passing the generic `number` type won't work, tho from my usage, this isn't that big of a deal because you already have to infer the value of a number to use the type helper, and in the majority of cases, that means that the number will be inferred as a type literal rather than the generic `number` type.
+
+While if you're using type-fets's `Finite` type, you need to accept the limitation that the function or variable you set that type on, will accept the values `Infinity`, `-Infinity` and `NaN`, which in my opinion defeats the purpose of enforcing a Finite number type.
